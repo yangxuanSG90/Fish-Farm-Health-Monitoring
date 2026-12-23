@@ -1,0 +1,310 @@
+/* Page: two rows — canvas (fills height) + bottom bar */
+.pod3d-page {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  height: 100%;
+  gap: 0;
+  min-height: 0;
+  padding: 0 2px 12px;
+}
+
+/* 3D canvas wrapper */
+.pod3d-canvas-wrap {
+  position: relative;
+  min-height: 0;
+  border-radius: var(--r-md) var(--r-md) 0 0;
+  border: 1px solid var(--border-strong);
+  border-bottom: none;
+  overflow: hidden;
+  background: #0a0f1e;
+}
+
+/* Left column: contains HUD badges + filter panel, stacked vertically */
+.pod3d-left-col {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+/* HUD overlay — inside canvas, pointer-events off */
+.pod3d-hud {
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pod3d-hud-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--r-sm);
+  background: rgba(10, 15, 30, 0.72);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(6px);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--muted);
+  font-family: var(--mono);
+  white-space: nowrap;
+}
+
+.pod3d-hud-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: currentColor;
+}
+
+@keyframes pod3d-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.6; }
+}
+
+/* Bottom info + control bar */
+.pod3d-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-top: none;
+  border-radius: 0 0 var(--r-md) var(--r-md);
+}
+
+.pod3d-bar-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--border);
+  margin: 0 2px;
+  flex-shrink: 0;
+}
+
+.pod3d-bar-label {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.pod3d-bar-pod {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.pod3d-signal-chip {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 3px 8px;
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.pod3d-signal-chip-label {
+  font-size: 0.54rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-family: var(--mono);
+}
+
+.pod3d-signal-chip-value {
+  font-size: 0.72rem;
+  font-family: var(--mono);
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Camera toggle buttons */
+.pod3d-cam-btn {
+  padding: 4px 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  font-family: var(--mono);
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.pod3d-cam-btn.active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Reset view button */
+.pod3d-reset-btn {
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  font-family: var(--mono);
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.pod3d-reset-btn:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+/* Fish preview canvas inside hover panel */
+.pod3d-fish-preview {
+  display: block;
+  width: 220px;
+  height: 90px;
+  border-radius: var(--r-sm);
+  background: rgba(0, 8, 20, 0.65);
+  margin-bottom: 8px;
+}
+
+/* ── Filter panel ────────────────────────────────────────────────────────── */
+.pod3d-filter-panel {
+  width: 152px;
+  background: rgba(8, 12, 26, 0.88);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  backdrop-filter: blur(10px);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  pointer-events: all;
+}
+
+.pod3d-filter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.pod3d-filter-header-label {
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-family: var(--mono);
+}
+
+.pod3d-filter-clear {
+  font-size: 0.54rem;
+  font-family: var(--mono);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  opacity: 0.85;
+}
+.pod3d-filter-clear:hover { opacity: 1; }
+
+.pod3d-filter-section {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pod3d-filter-section-label {
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0.65;
+  font-family: var(--mono);
+}
+
+.pod3d-filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* Inactive chip — ghost/dashed pill */
+.pod3d-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px dashed rgba(236, 244, 255, 0.20);
+  background: transparent;
+  font-size: 0.58rem;
+  font-family: var(--mono);
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color 0.12s, color 0.12s, background 0.12s;
+  user-select: none;
+  white-space: nowrap;
+}
+.pod3d-filter-chip:hover:not(.active) {
+  border-color: var(--border);
+  border-style: solid;
+  color: var(--text-dim);
+}
+
+/* Active — mirrors status-pill tones exactly */
+.pod3d-filter-chip.active {
+  border-style: solid;
+  border-color: var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+}
+.pod3d-filter-chip.active.good {
+  background: var(--good-soft);
+  color: var(--good);
+  border-color: rgba(59, 213, 157, 0.4);
+}
+.pod3d-filter-chip.active.warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+  border-color: rgba(229, 182, 90, 0.4);
+}
+.pod3d-filter-chip.active.bad {
+  background: var(--critical-soft);
+  color: var(--critical);
+  border-color: rgba(255, 107, 111, 0.4);
+}
+.pod3d-filter-chip.active.cam-a {
+  background: rgba(82, 199, 247, 0.12);
+  color: #52c7f7;
+  border-color: rgba(82, 199, 247, 0.40);
+}
+.pod3d-filter-chip.active.cam-b {
+  background: rgba(59, 213, 157, 0.12);
+  color: #3bd59d;
+  border-color: rgba(59, 213, 157, 0.40);
+}
+
